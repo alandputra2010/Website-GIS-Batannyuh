@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pemerintahan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<style>
+    body
+{   margin: 0;
+    min-height: 100vh;
+    position: relative;
+     background-color: rgb(0, 0, 0);}
+p{
+    font-family: 'Times New Roman';
+    font-size: 20px;
+    color: white;
+    color-scheme: light;
+}
+
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+summary{
+    font-family: 'Times New Roman';
+    font-weight: 400;
+    color: white;
+}
+
+/* Header */
+.header {
+    width: 100%;
+    height: 75px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 35px;
+    background: rgba(10, 9, 30, 0.371);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(31, 32, 50, 0.677);
+}
+
+h1{
+    font-family: 'Times New Roman';
+    font-weight: 700;
+    color: rgb(233, 233, 233);
+    color-scheme: light;
+    text-shadow: black;
+    transform: translateY(10vh);
+    font-size: 50px;
+    -webkit-text-stroke: 2px black;
+}
+
+h2 {
+    font-family: Poppins;
+    font-weight: 500;
+    color: white;
+    color-scheme: light;
+    text-shadow: #0c193b;
+}
+/* Logo */
+.logo h2 {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    font-family: Poppins;
+}
+.header-right
+    {display: flex;
+    align-items: center;
+    gap: 25px;
+}
+.dropdown details{
+    position: relative;
+}
+.dropdwon summary{
+    color: white;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+}
+.dropdwon summary::-webkit-meter-bar{
+    display: none;
+}
+.arrow{
+    font-size: 10px;
+    transition: 0.3s;
+}
+.dropdown details[open] .arrow{
+    transform: rotate(180deg);
+}
+.dropdown-content {
+    position: absolute;
+    top: 45px;
+    right: 0;
+    width: 190px;
+    background: black;
+    border-radius: 20px;
+    padding: 8px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 2);
+    z-index: 100;
+}
+.dropdown-content a {
+    display: block;
+    padding: 12px;
+    color: black;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+.dropdown-content a:hover {
+    background: #e2e8f0;
+}
+
+/* Login button */
+.login-btn {
+    width: 85px;
+    height: 38px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #38bdf8;
+    color: #0f172a;
+
+    font-weight: bold;
+    cursor: pointer;
+
+    flex-shrink: 0;
+    transition: 0.2s;
+}
+
+.login-btn:hover {
+    background: #e3e0ea;
+    transform: translateY(-2px);
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    gap: 30px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: #38bdf8;
+}
+#loader
+    {position: fixed;
+     top: 0;
+     margin: 0%;
+     width: 100%;
+     height: 100%;
+     background: rgb(20, 18, 18);
+     display: flex;
+     flex-direction: column;
+     justify-content: center;
+     align-items: center;
+     z-index: 9999;
+     color: white;
+     font-family: Arial, sans-serif;}
+     .spinner
+     {width: 70px;
+      height: 70px;
+      border: 6px solid gray;
+      border-top: 6px solid #0c193b;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 20px;}
+      @keyframes spin 
+      {100% {
+        transform: rotate(360deg);
+      }
+      }
+       .sidebar {
+        width: 280px;
+        height: 100vh;
+        background: rgba(10, 9, 30, 0.371);
+        padding: 20px;
+        box-sizing: border-box;
+        border-right: 1px solid #1c1f25ea;
+    }
+    .sidebar h3{
+        font-size: 14px;
+        color: #132247;
+        margin-bottom: 20px;}
+    .category-list{
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .category-card{
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        padding: 14px;
+        background-color: rgba(5, 21, 16, 0.73);
+        border: 1px solid #1b1b1e;
+        border-radius: 10px;
+        cursor: pointer;
+        text-align: left;
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.693);
+    }
+    .category-card:hover{
+        background: #0c1623;
+    }
+    .category-card .count{
+        margin-left: auto;
+        background: #eee;
+        padding: 3px 8px;
+        border-radius: 20px;
+    }
+</style>
+<body>
+    <div>
+        <div id="loader">
+        <div class="spinner"></div>
+        <h2>Tunggu sebentar...</h2>
+    </div>
+        <script>
+        window.addEventListener("load",() => {
+            const loader =
+        document.getElementById("loader");
+            const content =
+        document.getElementById("content");
+           
+           setTimeout(() =>  {
+            loader.style.display = "none";
+            content.style.display = "block";
+           }, 3000);
+        });
+    </script>
+
+     <header class="header">
+        <div class="logo">
+            <h2>GIS Batannyuh</h2>
+            <p>🏛️Pemerintahan</p>
+        </div>
+
+        <nav class="navbar">
+            <div class="dropdown">
+                <details>
+                    <summary>
+                        Contact Person
+                        <span class="arrow"></span>
+                    </summary>
+
+                    <div class="dropdown-content">
+                        <a href="mailto:alandputra2025@gmail.com">Juventa_Aland</a>
+                        <a href="mailto:tantraputra10@gmail.com">Minerva_Tantra</a>
+                        <a href="mailto:maderiana95@gmail.com">Troides_Riana</a>
+                    </div>
+                </details>
+            </div>
+                <a href="https://google.com">Login</a>
+            <div class="dropdown">
+                <details>
+                    <summary>
+                        selengkapnya
+                    </summary>
+
+                   <div class="dropdown-content">
+                        <a href="">Biodata</a>
+                        <a href="">Referensi</a>
+                        <a href="GIS_Batannyuh1.html">Kembali</a>
+                    </div>
+                </details>
+            </div>
+        </nav>
+    </header>
+    <center>
+    <h2>Pemerintahan</h2>
+    </center>
+    <br>
+    <h2>Pemerintahan Desa Batannyuh</h2>
+    <p>Informasi profil wilayah, pelayanan administrasi masyarakat, dan keterbukaan pengelolaan anggaran desa.</p>
+    <br>
+    <h2>Profil Pemerintahan Desa Batannyuh</h2>
+    <p>Desa Batannyuh berada di Kecamatan Marga, Kabupaten Tabanan, Bali, dan dipimpin oleh Perbekel I Nyoman Witama. Wilayah desa terbagi menjadi empat banjar dinas: Batannyuh Kaja, Batannyuh Kelod, Uma Diwang Kangin, dan Uma Diwang Kawan.</p>
+    <br>
+    <h2>Pelayanan Administrasi Surat</h2>
+    <p>Warga mengajukan surat keterangan di Kantor Perbekel Desa Batannyuh pada hari Senin sampai Jumat pukul 08.00–14.00 WITA dengan membawa:</p>
+    <ul style="color: white;">
+        <li>1.Surat pengantar dari Kelian Banjar Dinas setempat.</li>
+        <li>2.Fotokopi KTP dan Kartu Keluarga.</li>
+        <li>3.Dokumen pendukung sesuai jenis surat yang diajukan.</li>
+    </ul>
+    <br>
+    <h2>Transparansi Anggaran (APBDes)</h2>
+    <p>Pemerintah desa mempublikasikan ringkasan pendapatan, belanja, dan pembiayaan desa sebagai bentuk pertanggungjawaban pengelolaan keuangan kepada warga.</p>
+</body>
+</html>

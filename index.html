@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GIS Potensi wilayah batannyuh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+    <style>
+body
+{   margin: 0;
+    min-height: 100vh;
+    position: relative;
+     background-color: rgb(32, 32, 32);
+}
+body::before
+{   content: "";
+    position: fixed;
+    inset: 0;
+    background:linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+        url("BG4.JPEG") center / cover no-repeat fixed;
+    background-size: cover;
+    background-position: cover;
+    filter: blur(4px);
+    transform: scale(1.03);
+    z-index: -1;
+}
+.p{
+    font-family: 'Times New Roman';
+    font-size: 20px;
+    color: white;
+    color-scheme: light;
+}
+
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+summary{
+    font-family: 'Times New Roman';
+    font-weight: 400;
+    color: white;
+}
+
+/* Header */
+.header {
+   width: 100%;
+    height: 75px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 35px;
+    background: rgba(10, 9, 30, 0.371);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(31, 32, 50, 0.677);
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 100;
+}
+
+h1{
+    font-family: 'Poppins';
+    font-weight: 300;
+    color: rgb(233, 233, 233);
+    color-scheme: light;
+    text-shadow: black;
+    transform: translateY(25vh);
+    font-size: 50px;
+    text-align: center;
+}
+
+/* Logo */
+.logo h2 {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    font-family: Poppins;
+}
+.header-right
+    {display: flex;
+    align-items: center;
+    gap: 25px;
+}
+.dropdown details{
+    position: relative;
+}
+.dropdwon summary{
+    color: white;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+}
+.dropdwon summary::-webkit-meter-bar{
+    display: none;
+}
+.arrow{
+    font-size: 10px;
+    transition: 0.3s;
+}
+.dropdown details[open] .arrow{
+    transform: rotate(180deg);
+}
+.dropdown-content {
+    position: absolute;
+    top: 45px;
+    right: 0;
+    width: 190px;
+    background: black;
+    border-radius: 20px;
+    padding: 8px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 2);
+    z-index: 100;
+}
+.dropdown-content a {
+    display: block;
+    padding: 12px;
+    color: black;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+.dropdown-content a:hover {
+    background: #e2e8f0;
+}
+
+/* Login button */
+.login-btn {
+    width: 85px;
+    height: 38px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #38bdf8;
+    color: #0f172a;
+
+    font-weight: bold;
+    cursor: pointer;
+
+    flex-shrink: 0;
+    transition: 0.2s;
+}
+
+.login-btn:hover {
+    background: #e3e0ea;
+    transform: translateY(-2px);
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    gap: 30px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: #38bdf8;
+}
+
+button::after{
+    font-family: Verdana;
+    font-size: 20px;
+    padding: 8px;
+    color: #790a0a;
+    border-color: 2px solid #600808;
+    border-radius: 8px;
+    align-items: center;
+    transform: translateY(5vh);}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 50vh;
+    text-align: center;
+}
+
+.start-btn {
+    margin-top: 20px;
+    padding: 10px 70px;
+    background: rgba(57, 58, 63, 0.601);
+    color: rgb(255, 255, 255);
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.start-btn:hover {
+    background: #d3c203;
+    color: white;
+    transform: scale(1.08);
+}
+
+ #loader
+    {position: fixed;
+     top: 0;
+     margin: 0%;
+     width: 100%;
+     height: 100%;
+     background: rgb(27, 25, 25);
+     display: flex;
+     flex-direction: column;
+     justify-content: center;
+     align-items: center;
+     z-index: 9999;
+     color: white;
+     font-family: Arial, sans-serif;}
+     .spinner
+     {width: 70px;
+      height: 70px;
+      border: 6px solid gray;
+      border-top: 6px solid #c9b500;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 20px;}
+      @keyframes spin 
+      {100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .sidebar {
+        width: 280px;
+        height: 100vh;
+        background: white;
+        padding: 20px;
+        box-sizing: border-box;
+        border-right: 1px solid #790a0a;
+    }
+    .sidebar h3{
+        font-size: 14px;
+        color: #0f172a;
+        margin-bottom: 20px;}
+    .category-list{
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .category-card{
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        padding: 14px;
+        background-color: white;
+        border: 1px solid #790a0a;
+        border-radius: 10px;
+        cursor: pointer;
+        text-align: left;
+        font-size: 14px;
+    }
+    .category-card:hover{
+        background: #f3f6fa;
+    }
+    .category-card .count{
+        margin-left: auto;
+        background: #eee;
+        padding: 3px 8px;
+        border-radius: 20px;
+    }
+</style>
+<body>
+ <div id="loader">
+        <div class="spinner"></div>
+        <h2>Wait a minute...</h2>
+    </div>
+
+    <script>
+        window.addEventListener("load",() => {
+            const loader =
+        document.getElementById("loader");
+            const content =
+        document.getElementById("content");
+           
+           loader.style.opacity = "0";
+           loader.style.transition = "opacity 10s";
+
+           
+           setTimeout(() =>  {
+            loader.style.display = "none";
+            content.style.display = "block";
+           }, 7000);
+        });
+    </script>
+
+    <header class="header">
+        <div class="logo">
+            <h2>Batannyuh Map</h2>
+        </div>
+
+        <nav class="navbar">
+            <div class="dropdown">
+                <details>
+                    <summary>
+                        Contact Person
+                        <span class="arrow"></span>
+                    </summary>
+
+                    <div class="dropdown-content">
+                        <a href="mailto:alandputra2025@gmail.com">Juventa_Aland</a>
+                        <a href="mailto:tantraputra10@gmail.com">Minerva_Tantra</a>
+                        <a href="mailto:maderiana95@gmail.com">Troides_Riana</a>
+                    </div>
+                </details>
+            </div>
+                <a href="https://google.com">Login</a>
+        </nav>
+    </header>
+        <h1 style="font-weight: bold;">Pemetaan Digital Potensi dan Informasi</h1>
+        <h1>Wilayah Desa Batannyuh</h1>
+    <br>
+    <div class="container">
+        <button class="start-btn" onclick="window.location.href='GIS_Batannyuh1.html'">
+            Mulai
+        </button>
+    </div>
+</body>
+</html>
