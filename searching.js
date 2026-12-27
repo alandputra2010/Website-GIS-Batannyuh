@@ -1,91 +1,73 @@
-const websiteData = [
-    {
-        title: "Home",
-        description: "Halaman utama website",
-        keywords: "beranda pembuka utama",
-        url: "GIS_Batannyuh1.html"
-    },
-    {
-        title: "GIS Mapping",
-        description: "Pemetaan lokasi strategis",
-        keywords: "peta lokasi geografis mapping",
-        url: "mapping.html"
-    },
-    {
-        title: "Hak cipta",
-        description: "Informasi terkait hak cipta",
-        keywords: "Hak cipta",
-        url: "hak_cipta.html"
-    },
-    {
-        title: "About",
-        description: "Tentang website dan pengembang",
-        keywords: "tentang profil informasi",
-        url: "about.html"
-    }
-];
 
-function searchWebsite() {
+function searchContent() {
 
-    const keyword = document
-        .getElementById("searchInput")
-        .value.toLowerCase().trim();
+    const input = document.getElementById("searchinput");
+    const results = document.getElementById("searchResults");
 
-    const results = document
-        .getElementById("searchResults");
+    const keyword = input.value.toLowerCase().trim();
 
     results.innerHTML = "";
 
     if (!keyword) {
-        results.textContent = "Masukkan kata pencarian!";
+        results.textContent = "Masukkan nama lokasi!";
         return;
     }
 
-    const filtered = websiteData.filter(item => {
+    let lokasiDitemukan = [];
 
-        const content = (
-            item.title + " " +
-            item.description + " " +
-            item.keywords
-        ).toLowerCase();
+    map.eachLayer(function(layer) {
 
-        return content.includes(keyword);
+        if (layer instanceof L.Marker && layer.getPopup()) {
+
+            const nama = layer.getPopup().getContent();
+
+            if (
+                typeof nama === "string" &&
+                nama.toLowerCase().includes(keyword)
+            ) {
+                lokasiDitemukan.push({
+                    nama: nama,
+                    marker: layer
+                });
+            }
+        }
 
     });
 
-    if (filtered.length === 0) {
-        results.textContent = "Tidak ada hasil ditemukan.";
+    if (lokasiDitemukan.length === 0) {
+        results.textContent = "Lokasi tidak ditemukan!";
         return;
     }
 
-    filtered.forEach(item => {
+    lokasiDitemukan.forEach(function(lokasi) {
 
-        const result = document.createElement("div");
+        const item = document.createElement("div");
 
-        result.className = "result-item";
+        item.className = "result-item";
+        item.textContent = lokasi.nama;
 
-        const title = document.createElement("h3");
-        title.textContent = item.title;
+        item.style.cursor = "pointer";
 
-        const description = document.createElement("p");
-        description.textContent = item.description;
+        item.addEventListener("click", function() {
 
-        const link = document.createElement("a");
-        link.href = item.url;
-        link.textContent = "Open page";
+            map.setView(lokasi.marker.getLatLng(), 18);
 
-        result.append(title, description, link);
+            lokasi.marker.openPopup();
 
-        results.appendChild(result);
+        });
+
+        results.appendChild(item);
 
     });
 
 }
 
-// Enter untuk mencari
-document.getElementById("searchInput")
+// Pencarian menggunakan tombol Enter
+document.getElementById("searchinput")
     .addEventListener("keydown", function(event) {
+
         if (event.key === "Enter") {
-            searchWebsite();
+            searchContent();
         }
+
     });
